@@ -1,5 +1,7 @@
 # A (condensed) primer on PAC-Bayesian Learning followed by News from the PAC-Bayes frontline
 
+[![PAC-Bayesian lecture page showing the generalisation plot, section navigation and opening of Part I](assets/lecture.png)](https://burnycoder.github.io/pac-bayes-for-generalization-in-deep-learning/)
+
 [Read the lecture on GitHub Pages](https://burnycoder.github.io/pac-bayes-for-generalization-in-deep-learning/) · [Original slides](https://bguedj.github.io/files/bguedj-talk-2020-warwick.pdf) · [Warwick CS Colloquium recording](https://www.youtube.com/watch?v=lvLpmWYVYDY)
 
 Benjamin Guedj gave this talk on October 29, 2020. The page draws its technical content entirely from the slides. It brings definitions forward to where readers need them and keeps each proof’s notation with that proof. The title links to the PDF and the event name links to the recording.

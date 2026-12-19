@@ -1,0 +1,135 @@
+<section class="chapter" id="frontline" data-slide="24">
+  <h2>Part II</h2>
+  <div>
+    <h3>News from the PAC-Bayes frontline</h3>
+    <ul class="papers">
+      <li><a href="#hostile">Alquier and Guedj (2018). Simpler PAC-Bayesian bounds for hostile data, Machine Learning.</a></li>
+      <li><a href="#binary-networks">Letarte, Germain, Guedj and Laviolette (2019). Dichotomize and generalize: PAC-Bayesian binary activated deep neural networks, NeurIPS 2019.</a></li>
+      <li>Nozawa, Germain and Guedj (2020). PAC-Bayesian contrastive unsupervised representation learning, UAI 2020.</li>
+      <li><a href="#unbounded">Haddouche, Guedj, Rivasplata and Shawe-Taylor (2020). PAC-Bayes unleashed: generalisation bounds with unbounded losses, preprint.</a></li>
+      <li>Mhammedi, Guedj and Williamson (2020). PAC-Bayesian Bound for the Conditional Value at Risk, NeurIPS 2020 (spotlight).</li>
+    </ul>
+  </div>
+</section>
+<h2 class="paper" id="hostile" data-slide="25">Alquier and Guedj (2018). Simpler PAC-Bayesian bounds for hostile data, Machine Learning</h2>
+<section class="unit" data-slide="26">
+  <h2>Learning with non-iid or heavy-tailed data</h2>
+  <div>
+    <p>We drop the iid and bounded loss assumptions. For any integer $q$,</p>
+    <div id="moment">$$\MQ:=\int\EE\left(\left|\rin(h)-\rout(h)\right|^q\right)\dd P(h).$$</div>
+    <p id="f-divergence"><strong>Csiszár $f$-divergence:</strong> let $f$ be a convex function with $f(1)=0$,</p>
+    <p>when $Q\ll P$</p>
+    $$D_f(Q,P)=\int f\left(\frac{\dd Q}{\dd P}\right)\dd P$$
+    <p>and $D_f(Q,P)=+\infty$ otherwise.</p>
+    <p>The KL is given by the special case $\KL(Q\Vert P)=D_{x\log(x)}(Q,P)$.</p>
+    <p id="exponents" data-slide="27">Fix $p&gt;1$, $q=\frac{p}{p-1}$ and $\delta\in(0,1)$.</p>
+    <p id="power"><strong>Power function:</strong> $\phi_p\colon x\mapsto x^p$.</p>
+  </div>
+</section>
+<section class="unit" id="hostile-bound" data-slide="27">
+  <h2>PAC-Bayes with $f$-divergences</h2>
+  <div>
+    <p>With probability at least $1-\delta$ we have for any distribution $Q$</p>
+    $$\left|\rout(Q)-\rin(Q)\right|\leqslant\left(\frac{\MQ}{\delta}\right)^{\frac1q}\left(\divp+1\right)^{\frac1p}.$$
+    <p>The bound decouples</p>
+    <ul>
+      <li>the moment $\MQ$ (which depends on the distribution of the data)</li>
+      <li>and the divergence $\divp$ (measure of complexity).</li>
+    </ul>
+    <p>Corolloray: with probability at least $1-\delta$, for any $Q$,</p>
+    $$\rout(Q)\leqslant\rin(Q)+\left(\frac{\MQ}{\delta}\right)^{\frac1q}\left(\divp+1\right)^{\frac1p}.$$
+    <p>Again, strong incitement to define the ”optimal” posterior as the minimizer of the right-hand side!</p>
+    <p>For $p=q=2$, w.p. $\geqslant 1-\delta$,</p>
+    $$\rout(Q)\leqslant\rin(Q)+\sqrt{\frac{\mathcal V}{m\delta}\int\left(\frac{\dd Q}{\dd P}\right)^2\dd P}.$$
+  </div>
+</section>
+<section class="unit" data-slide="28">
+  <h2>Proof</h2>
+  <div>
+    <p id="absolute">Let $\Delta(h):=|\rin(h)-\rout(h)|$.</p>
+    $$\left|\int\rout\dd Q-\int\rin\dd Q\right|$$
+    <div class="steps">
+      <h3>Jensen</h3>
+      $$\leqslant\int\Delta\dd Q$$
+      <h3>Change of measure</h3>
+      $$=\int\Delta\frac{\dd Q}{\dd P}\dd P$$
+      <h3 id="holder">Hölder</h3>
+      $$\leqslant\left(\int\Delta^q\dd P\right)^{\frac1q}\left(\int\left(\frac{\dd Q}{\dd P}\right)^p\dd P\right)^{\frac1p}$$
+      <h3>Markov</h3>
+      $$\underset{1-\delta}{\leqslant}\left(\frac{\EE\int\Delta^q\dd P}{\delta}\right)^{\frac1q}\left(\int\left(\frac{\dd Q}{\dd P}\right)^p\dd P\right)^{\frac1p}$$
+      $$=\left(\frac{\MQ}{\delta}\right)^{\frac1q}\left(\divp+1\right)^{\frac1p}.$$
+    </div>
+  </div>
+</section>
+<h2 class="paper" id="unbounded" data-slide="29">Haddouche, Guedj, Rivasplata and Shawe-Taylor (2020). PAC-Bayes unleashed: generalisation bounds with unbounded losses, arXiv preprint</h2>
+<section class="unit" data-slide="30">
+  <h2>Previous attempts to circumvent the bounded range assumption on the loss in PAC-Bayes:</h2>
+  <div>
+    <ul>
+      <li>Assume sub-gaussian or sub-exponential tails of the loss (Alquier et al., 2016; Germain et al., 2016a) - requires knowledge of additional parameters.</li>
+      <li>Analysis for heavy-tailed losses, e.g. Alquier and Guedj (2018) proposed a polynomial moment-dependent bound with $f$-divergences, while Holland (2019) devised an exponential bound which assumes that the second (uncentered) moment of the loss is bounded by a constant (with a truncated risk estimator).</li>
+      <li>Kuzborskij and Szepesvári (2019) do not assume boundedness of the loss, but rather control higher-order moments of the generalization gap through the Efron-Stein variance proxy.</li>
+    </ul>
+    <p>We investigate a different route.</p>
+    <p>We introduce the <strong>HYPothesis-dependent rangE</strong> condition (HYPE) which means the loss is upper bounded by a hypothesis-only-dependent term. Designed to be user-friendly!</p>
+  </div>
+</section>
+<section class="unit" id="hype" data-slide="31">
+  <h2>Definition</h2>
+  <div>
+    <p>A loss function $\ell\colon\HH\times\ZZ\to\RR^+$ is said to satisfy the <strong>hypothesis-dependent range</strong> (HYPE) condition if there exists a function $K\colon\HH\to\RR^+\setminus\{0\}$ such that for any predictor $h$.</p>
+    $$\sup_{z\in\ZZ}\ell(h,z)\leqslant K(h)$$
+    <p>We then say that $\ell$ is $\mathrm{HYPE}(K)$ compliant.</p>
+  </div>
+</section>
+<section class="unit" data-slide="33">
+  <h2>Definition 2, Boucheron et al., 2009</h2>
+  <div>
+    <p>A function $f\colon\XX^m\to\RR$ <span id="self-parameters">with $(a,b)\in(\RR^+)^2\setminus\{(0,0)\}$,</span> is said to be $(a,b)$-<strong>self-bounding</strong> if for every $i\in\{1..m\}$ there exists $f_i\colon\XX^{m-1}\to\RR$ such that $\forall i\in\{1..m\}$ and $x\in\XX$:</p>
+    <div id="remove-coordinate">
+      <p>where for all $1\leqslant i\leqslant m$, the removal of the <span class="ordinal">$i$th</span> entry is</p>
+      $$x^{(i)}=(x_1,...,x_{i-1},x_{i+1},...,x_m).$$
+    </div>
+    <div id="self-inequalities">
+      $$0\leqslant f(x)-f_i(x^{(i)})\leqslant1$$
+      <p>and</p>
+      $$\sum_{i=1}^{m}f(x)-f_i(x^{(i)})\leqslant af(x)+b$$
+    </div>
+    <p id="self-class">We denote by $\mathrm{SB}(a,b)$ the class of $(a,b)$-self-bounding functions.</p>
+    <p id="self-proof" data-slide="31">Novelty lies in the proof technique: we adapt the notion of <strong>self-bounding function</strong>, introduced by Boucheron et al. (2000) and further developed in Boucheron et al. (2004, 2009).</p>
+  </div>
+</section>
+<section class="unit" data-slide="32">
+  <h2>Theorem 2.1 from Germain et al., 2009a</h2>
+  <div>
+    <p>For any $P$, for any convex function $D\colon\RR^+\times\RR^+\to\RR$, for any $\alpha\in\RR$ and for any $\delta\in[0:1]$, we have with probability at least $1-\delta$, for any $Q$ such that $Q\ll P$ and $P\ll Q$:</p>
+    $$D\left(\rin(Q),\rout(Q)\right)
+    \leqslant\frac{1}{m^\alpha}\Biggl(\KL(Q\Vert P)+\log\left(\frac{1}{\delta}\EE_{h\sim P}\EE\ e^{m^\alpha D(R_m(h),R(h))}\right)\Biggr).$$
+  </div>
+</section>
+<section class="unit" id="mgf" data-slide="34">
+  <h2>Boucheron et al., 2009</h2>
+  <div>
+    <p>where $X_1,...,X_m$ are independent (not necessarily identically distributed) $\XX$-valued random variables.</p>
+    <p>Let $Z=g(X_1,...,X_m)$</p>
+    <p>Assume that $\EE[Z]&lt;+\infty$. If $g\in\mathrm{SB}(a,b)$, then defining $c=(3a-1)/6$, for any $s\in[0;c_+^{-1})$ we have:</p>
+    $$\log\left(\EE\left[e^{s(Z-\EE[Z])}\right]\right)\leqslant\frac{(a\EE[Z]+b)\ s^2}{2(1-c_+s)}.$$
+  </div>
+</section>
+<section class="unit" data-slide="35">
+  <h2>Theorem</h2>
+  <div>
+    <p id="signed-again">Let $h\in\HH$ be a fixed predictor and $\alpha\in\RR$. If the loss function $\ell$ is $\mathrm{HYPE}(K)$ compliant, then for $\Delta(h)=\rout(h)-\rin(h)$ we have:</p>
+    $$\EE\left[e^{m^\alpha\Delta(h)}\right]\leqslant\exp\left(\frac{K(h)^2}{2m^{1-2\alpha}}\right).$$
+    <p data-slide="32">Goal is to control $\EE\left[e^{m^\alpha\Delta(h)}\right]$ for a fixed $h$. The technique we use is based on the notion of $(a,b)$-self-bounding functions defined in Boucheron et al. (2009, Definition 2).</p>
+    <p>Illustrates the strength of our approach: we traded on the right-hand side of the bound the large exponent $m^\alpha K(h)^2$ (naive bound) for $\frac{K(h)^2}{m^{1-2\alpha}}$, the latter being much smaller when $\alpha\leqslant 1$.</p>
+  </div>
+</section>
+<section class="unit" id="unbounded-bound" data-slide="36">
+  <h2>Theorem</h2>
+  <div>
+    <p>Let the loss $\ell$ be $\mathrm{HYPE}(K)$ compliant. For any $P$, for any $\alpha\in\RR$ and for any $\delta\in[0:1]$, we have with probability at least $1-\delta$, for any $Q$ such that $Q\ll P$ and $P\ll Q$:</p>
+    $$\rout(Q)\leqslant\rin(Q)+\frac{\KL(Q\Vert P)+\log\left(\frac{1}{\delta}\right)}{m^\alpha}
+    +\frac{1}{m^\alpha}\log\left(\EE_{h\sim P}\left[\exp\left(\frac{K(h)^2}{2m^{1-2\alpha}}\right)\right]\right).$$
+  </div>
+</section>

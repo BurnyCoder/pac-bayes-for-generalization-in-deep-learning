@@ -1,0 +1,223 @@
+/* Self-hosted type keeps the same reading measure on the published project path. */
+@font-face{font-family:Newsreader;src:url(vendor/fonts/newsreader-latin-standard-normal.woff2) format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:Newsreader;src:url(vendor/fonts/newsreader-latin-standard-italic.woff2) format('woff2');font-weight:200 800;font-style:italic;font-display:swap}
+@font-face{font-family:DM;src:url(vendor/fonts/dm-sans-latin-standard-normal.woff2) format('woff2');font-weight:100 1000;font-display:swap}
+@font-face{font-family:DM;src:url(vendor/fonts/dm-sans-latin-standard-italic.woff2) format('woff2');font-weight:100 1000;font-style:italic;font-display:swap}
+
+:root {
+  --ink: #1d2131;
+  --quiet: #595d6b;
+  --blue: #2246ba;
+  --line: #d7d9de;
+  --paper: #fcfbf7;
+  --book: Newsreader, Georgia, serif;
+  --scale: clamp(17px, 1.32vw, 19px);
+  --space: clamp(2.4rem, 4vw, 3.8rem);
+  scroll-padding-top: 76px;
+}
+* {box-sizing: border-box}
+body {margin: 0; background: var(--paper); color: var(--ink); font: 400 var(--scale)/1.62 DM, sans-serif; font-kerning: normal}
+h1,h2,h3,p,ul,ol,figure,dl,dd {margin: 0}
+a {color: var(--blue); text-underline-offset: .2em; text-decoration-thickness: 1px}
+a:hover {text-decoration-thickness: 2px}
+:focus-visible {outline: 2px solid var(--blue); outline-offset: 3px}
+::selection {background: #cedcff; color: #141d38}
+img {display: block; width: 100%; height: auto; mix-blend-mode: multiply}
+.wrap {width: min(1150px, 88%); margin-inline: auto}
+
+/* The lecture and recording links use the author's own title slide labels. */
+.byline, .recording, nav .wrap, nav a {display: flex; align-items: center}
+.byline {gap: 1.8rem; padding: 1.45rem 0 1.25rem; border-bottom: 1px solid var(--ink); font-size: .9rem}
+.byline a {text-decoration: none}
+.byline a:hover {text-decoration: underline}
+.author {font: 560 1.46rem/1.1 var(--book); margin-right: auto; color: var(--ink); letter-spacing: -.025em}
+.recording {gap: .55rem; font-weight: 580}
+time {color: var(--quiet); border-left: 1px solid var(--line); padding-left: 1.8rem}
+.cover {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 28%;
+  align-items: center;
+  gap: 4%;
+  padding: clamp(2.4rem, 4.2vw, 4rem) 0;
+}
+h1 {font: 420 clamp(39px, 5.2vw, 69px)/1.04 var(--book); letter-spacing: -.044em}
+h1 a {display: block; color: inherit; text-decoration: none}
+h1 span, h1 em {display: block}
+h1 em {font-weight: 420; color: var(--blue)}
+h1 i {
+  display: flex;
+  gap: .75rem;
+  align-items: center;
+  font-size: .36em;
+  letter-spacing: -.01em;
+  color: var(--quiet);
+  margin: 1.28em 0 .66em;
+}
+h1 i::after {content: ""; width: 3.6em; height: 1px; background: var(--line)}
+.second {font-size: .624em; line-height: 1.12; letter-spacing: -.032em}
+.second svg {width: .53em; height: .53em; margin-left: .1em; color: var(--blue)}
+h1 a:hover .second {color: var(--blue)}
+.cover figure {position: relative}
+figcaption {font-size: .7rem; color: var(--quiet); text-align: right; position: absolute; top: 100%; right: 0; margin-top: .35rem}
+
+/* Keep navigation independent of the mathematical content and normal anchor history. */
+nav {position: sticky; top: 0; z-index: 4; background: var(--paper)}
+nav .wrap {gap: clamp(1.5rem, 4vw, 3.8rem); border-block: 1px solid var(--ink)}
+nav a {position: relative; text-decoration: none; font-size: .95rem; font-weight: 570; color: var(--quiet); min-height: 3.55rem}
+nav a:hover, nav a[aria-current] {color: var(--blue)}
+nav a[aria-current]::after {content: ""; position: absolute; bottom: -1px; height: 3px; inset-inline: 0; background: currentColor}
+nav a:last-child {margin-left: auto; width: 32px; justify-content: flex-end; color: var(--ink)}
+nav a:last-child:hover {color: var(--blue)}
+
+/* Section headings occupy the margin beside their argument on wide screens. */
+.unit, .chapter {display: grid; grid-template-columns: 26.8% minmax(0, 1fr); gap: 7%; align-items: start; padding-block: var(--space)}
+.unit, .chapter, #results {border-bottom: 1px solid var(--line)}
+h2 {font: 460 clamp(28px, 2.45vw, 35px)/1.14 var(--book); letter-spacing: -.028em; text-wrap: balance}
+.unit h2 {position: sticky; top: 5.5rem}
+.chapter {padding-block: calc(var(--space)*1.15)}
+.chapter h2 {color: var(--blue); font: italic 430 clamp(46px, 5.2vw, 72px)/1 var(--book); letter-spacing: -.045em}
+.chapter h3, #results h2 {font: 470 clamp(32px, 3.1vw, 44px)/1.13 var(--book); letter-spacing: -.035em; text-wrap: balance; color: var(--ink)}
+.chapter p, .chapter .address {font-size: .91em; color: var(--quiet)}
+.chapter a.address {color: var(--blue)}
+.chapter p:last-child {margin-top: .7rem}
+h3, dt, strong {font-weight: 630}
+h3, dt {font-size: 1.01em; color: var(--blue); line-height: 1.42}
+h3 span {color: var(--quiet); font-weight: 420}
+h3:not(:first-child), dt:not(:first-child) {margin-top: 1.55em}
+h3 + :is(p,ul), dt + dd {margin-top: .4rem}
+p + p, p + :is(ul,ol), ul + p, p + div, div + p, p + figure {margin-top: .9rem}
+p.lead {font: 425 clamp(23px, 2.15vw, 30px)/1.35 var(--book); letter-spacing: -.014em}
+.address, .bibliography a {overflow-wrap: anywhere}
+cite, dd {color: var(--quiet); font-size: .96em}
+ol,ul {padding-inline-start: 1.25em}
+li + li {margin-top: .48rem}
+li::marker {color: var(--blue)}
+ul {list-style-type: square}
+ol li::marker {font-weight: 650}
+.pairs {display: grid; grid-template-columns: 1fr 1fr; gap: .5rem 1.5rem}
+.pairs li {margin-top: 0}
+.examples {list-style: none; padding: 0}
+.examples li {display: flex; align-items: baseline; flex-wrap: wrap; gap: .1rem .5rem}
+.examples .katex {min-width: 46%}
+.statement {border-left: 3px solid var(--blue); background: #f0f3fb; padding: 1.45rem; margin-top: 2rem}
+.statement .equation:last-child {margin-bottom: 0}
+.steps {display: grid; grid-template-columns: 24% minmax(0,1fr); align-items: center; gap: 1.2rem; margin-top: 2rem}
+.steps h3 {margin: 0; font-size: .9em}
+.steps .equation {grid-column: 2; margin: 0}
+.papers {padding: 0; margin-top: 1.8rem; list-style: none; font-size: .94em}
+.papers li {position: relative; padding-left: 1.65rem; margin-top: .9rem}
+.papers li::before {content: ""; position: absolute; left: 0; top: .56em; width: .43em; height: .43em; background: var(--ink)}
+.papers li:has(a)::before {top: .36em; width: .66em; height: .66em; border: 1.5px solid var(--blue); background: none}
+.papers li:has(a)::after {content: ""; position: absolute; left: .25em; top: .19em; width: .29em; height: .74em; border: solid var(--blue); border-width: 0 2px 2px 0; transform: rotate(38deg)}
+.paper {padding: var(--space) 7% var(--space) 0; font-size: clamp(32px, 3.3vw, 46px); border-bottom: 1px solid var(--ink)}
+.model {width: min(67%, 304px); margin: 2.2rem auto}
+.plot {display: grid; align-items: center; grid-template-columns: 1fr 29%; gap: 1rem; margin-bottom: 1.8rem}
+
+/* Long formulae and dense result grids own their scrollbars, never the entire page. */
+.katex {font-size: 1.12em}
+.equation,.scroll {max-width: 100%; overflow-x: auto; overflow-y: hidden; scrollbar-color: #9eafce transparent; scrollbar-width: thin; overscroll-behavior-inline: contain}
+.equation {margin: 1.05rem 0; padding-block: .35rem; color: #142b70}
+.equation .katex-display {margin: 0; padding: .12em .12em .18em}
+.equation .katex-display > .katex {text-align: left; font-size: 1.18em; white-space: normal; text-wrap: balance}
+.katex .indicator {font-family: "Cambria Math", "STIX Two Math", math}
+.ordinal {white-space: nowrap}
+.chain {margin-block: 1.65rem}
+.chain .equation {margin-block: .15rem}
+.chain .equation:not(:first-child) {padding-left: min(4vw, 2.8rem)}
+.equation[tabindex],.scroll[tabindex] {border-bottom: 1px dotted #abb6ca}
+.derivation .equation .katex-display > .katex {font-size: 1.04em}
+#results {padding-block: var(--space)}
+.scroll {margin-top: 2.5rem}
+table {border-collapse: collapse; width: 100%; font-size: clamp(14px, 1.16vw, 17px); font-variant-numeric: tabular-nums; white-space: nowrap}
+th,td {padding: .75em .58em; text-align: center; border-bottom: 1px solid var(--line); font-weight: 420}
+thead th {font-weight: 640; background: #eef1f7}
+tbody th, #setup thead th:first-child, #scores thead tr:first-child th:first-child {text-align: left}
+tbody tr:hover {background: #f3f5fb}
+#setup tr:nth-child(3) > *, #scores strong {font-weight: 750}
+#setup tr:nth-child(3) td:nth-child(5), #setup tr:last-child td:nth-child(5),
+#scores :is(td:nth-child(8),td:nth-child(11)), #scores thead tr:last-child :is(th:nth-child(7),th:nth-child(10)) {color: var(--blue)}
+.stage > * {padding-bottom: 0; border-bottom: 0}
+.scroll[tabindex] tbody th[scope="row"], .scroll[tabindex] thead tr:first-child th:first-child {
+  position: sticky; left: 0; box-shadow: 1px 0 var(--line), 5px 0 8px -5px #27305344; z-index: 1;
+}
+.scroll[tabindex] tbody th[scope="row"] {background: var(--paper)}
+#scores thead tr:first-child th:not(:first-child),
+#scores tbody tr :is(td:nth-child(2),td:nth-child(4),td:nth-child(6),td:nth-child(9)) {border-left: 1px solid var(--line)}
+.bibliography ul {padding: 0; list-style: none; font-size: .91em; overflow-wrap: anywhere}
+.bibliography li {padding-left: 1.3em; text-indent: -1.3em}
+.bibliography li+li {margin-top: 1.15rem}
+.bibliography:last-child {border-bottom: 0; padding-bottom: 10vh}
+#references {border-top: 1px solid var(--ink)}
+
+@media(max-width: 950px) {
+  .wrap {width: 91%}
+  .unit,.chapter {grid-template-columns: 25% minmax(0,1fr); gap: 5%}
+  .steps {display: block}
+  .steps .equation {margin-block: .7rem 1.3rem}
+}
+@media(max-width: 760px) {
+  .byline {gap: .7rem; font-size: .8rem; padding: 1.15rem 0}
+  .author {font-size: 1.24rem}
+  time {padding-left: .75rem}
+  .cover {gap: 3%; grid-template-columns: 1fr 26%; padding-block: 2.65rem}
+  h1 {font-size: 5.5vw}
+  h1 i {font-size: .44em}
+  figcaption {font-size: .61rem}
+  .unit, .chapter {display: block}
+  .unit h2, .chapter h2 {position: static; margin-bottom: 1.25rem}
+  .chapter h2 {font-size: 2rem; margin-bottom: .95rem}
+  .statement {padding: 1rem}
+  .paper {padding-right: 0}
+  .equation .katex-display > .katex {font-size: 1em}
+  .equation .katex-display > .katex > .katex-html > .katex-base {margin-block: .16em}
+  .plot {grid-template-columns: 1fr 32%}
+  .scroll {margin-top: 1.8rem}
+  nav a {min-height: 3.25rem}
+}
+@media(max-width: 580px) {
+  .wrap {width: calc(100% - 2.3rem)}
+  .byline {display: grid; grid-template-columns: 1fr auto; gap: .35rem .5rem}
+  .author {grid-row: span 2; font-size: clamp(1rem, 5vw, 1.25rem)}
+  .recording {justify-self: end; gap: .25rem; font-size: .76rem}
+  .recording svg {width: 16px; height: 16px}
+  time {border: none; text-align: right; padding: 0; line-height: 1.1; font-size: .75rem}
+  .cover {display: block; padding-block: 2.1rem 2.5rem}
+  h1 {font-size: 8.15vw; letter-spacing: -.037em}
+  h1 i {margin: 1.05em 0 .7em; font-size: .52em}
+  .second {font-size: .674em}
+  .cover figure {width: 51%; max-width: 235px; margin: 1.7rem auto 0}
+  figcaption {width: 100%; text-align: center}
+  nav .wrap {justify-content: space-between; gap: 0}
+  nav a {font-size: clamp(.72rem, 3.35vw, .89rem); min-height: 3rem}
+  nav a:last-child {margin: 0; width: 20px}
+  .plot, .pairs {display: block}
+  .plot figure {max-width: 220px; margin: 1.6rem auto}
+  .pairs li + li {margin-top: .48rem}
+  .model {width: 72%}
+}
+/* At phone widths, keep each group of values together beside the frozen row labels. */
+@media(max-width: 505px) {
+  .scroll {container-type: inline-size; scroll-snap-type: x proximity; scroll-padding-inline-start: 102px}
+  .scroll:has(#scores) {scroll-padding-inline-start: 72px}
+  #setup thead th:first-child {min-width: 102px}
+  #setup thead th:nth-child(2) {min-width: calc(100cqw - 102px); scroll-snap-align: start}
+  #setup thead th:nth-child(3), #setup thead th:nth-child(4) {min-width: calc(50cqw - 51px)}
+  #setup thead th:nth-child(3), #setup thead th:nth-child(5) {scroll-snap-align: start}
+  #setup thead th:nth-child(5) {min-width: calc((100cqw - 102px) * .59)}
+  #setup thead th:nth-child(6) {min-width: calc((100cqw - 102px) * .41)}
+  #scores thead tr:first-child th:first-child {min-width: 72px}
+  #scores thead tr:first-child th:not(:first-child) {scroll-snap-align: start}
+  #scores tbody td {min-width: calc((100cqw - 72px) / 3)}
+  #scores tbody td:nth-child(-n+5) {min-width: calc((100cqw - 72px) / 4)}
+}
+@media print {
+  :root {--scale: 10pt; --space: 14pt; --paper: white}
+  .wrap {width: 100%}
+  nav {display: none}
+  .unit,.chapter {display: block}
+  .unit h2, .chapter h2 {position: static; margin-bottom: 12pt; break-after: avoid}
+  .unit h2 {font-size: 17pt}
+  .equation, .scroll {overflow: visible; font-size: 9pt}
+  .equation, figure, tr, li {break-inside: avoid}
+  table {font-size: 8pt}
+}

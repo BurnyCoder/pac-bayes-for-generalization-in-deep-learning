@@ -1,0 +1,172 @@
+<h2 class="paper" id="binary-networks" data-slide="37">Letarte, Germain, Guedj and Laviolette (2019). Dichotomize and generalize: PAC-Bayesian binary activated deep neural networks, NeurIPS 2019</h2>
+<section class="unit" data-slide="38">
+  <h2><i>Standard</i> Neural Networks</h2>
+  <div>
+    <h3>Architecture:</h3>
+    <ul id="dimensions">
+      <li>$L$ <em>fully connected</em> layers</li>
+      <li>$d_k$ denotes the number of neurons of the $k^{\text{th}}$ layer</li>
+      <li>$\sigma\colon\RR\to\RR$ is the <em>activation function</em></li>
+    </ul>
+    <h3>Classification setting:</h3>
+    <ul><li>$\bx\in\RR^{d_0}$</li><li>$y\in\{-1,1\}$</li></ul>
+    <h3 id="weights">Parameters:</h3>
+    <ul>
+      <li>$\bW_k\in\RR^{d_k\times d_{k-1}}$ denotes the weight matrices. $D=\sum_{k=1}^L d_{k-1}d_k$.</li>
+      <li>$\theta=\mathrm{vec}(\{\bW_k\}_{k=1}^L)\in\RR^D$</li>
+    </ul>
+    <figure class="model">{{network|Standard Neural Networks}}</figure>
+    <h3 id="network">Prediction</h3>
+    $$f_\theta(\bx)=\sigma\left(\bW_L\sigma\left(\bW_{L-1}\sigma\left(\ldots\sigma(\bW_1\bx)\right)\right)\right).$$
+  </div>
+</section>
+<section class="unit" data-slide="39">
+  <h2>PAC-Bayesian bounds for Stochastic NN</h2>
+  <div>
+    <div class="plot">
+      <div>
+        <h3><cite>Langford and Caruana (2001)</cite></h3>
+        <ul><li>Shallow networks ($L=2$)</li><li>Sigmoid activation functions</li></ul>
+      </div>
+      <figure>{{sigmoid|Sigmoid activation functions}}</figure>
+    </div>
+    <div class="plot">
+      <div>
+        <h3><cite>Dziugaite and Roy (2017)</cite></h3>
+        <ul><li>Deep networks ($L&gt;2$)</li><li>ReLU activation functions</li></ul>
+      </div>
+      <figure>{{relu|ReLU activation functions}}</figure>
+    </div>
+    <p><strong>Idea:</strong> Bound the expected loss of the network under a Gaussian perturbation of the weights</p>
+    <h3>Empirical loss:</h3>
+    $$\underset{\theta'\sim\mathcal{N}(\theta,\Sigma)}{\mathbf{E}}\rin(f_{\theta'})\quad\longrightarrow\quad\text{estimated by sampling}$$
+    <h3>Complexity term:</h3>
+    $$\KL(\mathcal{N}(\theta,\Sigma)\Vert\mathcal{N}(\theta_0,\Sigma_0))\quad\longrightarrow\quad\text{closed form}$$
+  </div>
+</section>
+<section class="unit" data-slide="40">
+  <h2><i>Binary Activated</i> Neural Networks</h2>
+  <div>
+    <ul><li>$\bx\in\RR^{d_0}$</li><li>$y\in\{-1,1\}$</li></ul>
+    <h3>Architecture:</h3>
+    <ul>
+      <li>$L$ <em>fully connected</em> layers</li>
+      <li>$d_k$ denotes the number of neurons of the $k^{\text{th}}$ layer</li>
+      <li id="sign">$\sgn(a)=1$ if $a&gt;0$ and $\sgn(a)=-1$ otherwise</li>
+    </ul>
+    <h3>Parameters:</h3>
+    <ul>
+      <li>$\bW_k\in\RR^{d_k\times d_{k-1}}$ denotes the weight matrices.</li>
+      <li>$\theta=\mathrm{vec}(\{\bW_k\}_{k=1}^L)\in\RR^D$</li>
+    </ul>
+    <figure class="model">{{binary|Binary Activated Neural Networks}}</figure>
+    <h3>Prediction</h3>
+    $$f_\theta(\bx)=\sgn\bigl(\bW_L\sgn\bigl(\bW_{L-1}\allowbreak\sgn\left(\ldots\sgn(\bW_1\bx)\right)\bigr)\bigr),$$
+  </div>
+</section>
+<section class="unit" id="linear" data-slide="41">
+  <h2>One Layer (linear predictor)</h2>
+  <div>
+    <h3><cite>Germain et al. (2009a)</cite></h3>
+    <p>with $\bw\in\RR^{d_0}$.</p>
+    $$f_{\bw}(\bx)\overset{\text{def}}{=}\sgn(\bw\cdot\bx),$$
+    <figure class="model">{{one-layer|One Layer (linear predictor)}}</figure>
+    <div data-slide="42">
+      <h3><cite>Germain et al. (2009a)</cite></h3>
+      <p>with $\bw\in\RR^{d}$.</p>
+      $$f_{\bw}(\bx)\overset{\text{def}}{=}\sgn(\bw\cdot\bx),$$
+      <h3>PAC-Bayes analysis:</h3>
+      <ul>
+        <li>Space of all linear classifiers $\mathcal{F}_d\overset{\text{def}}{=}\{f_{\bv}\vert\bv\in\RR^d\}$</li>
+        <li>Gaussian posterior $Q_{\bw}\overset{\text{def}}{=}\mathcal N(\bw,I_d)$ over $\mathcal F_d$</li>
+        <li>Gaussian prior $P_{\bw_0}\overset{\text{def}}{=}\mathcal N(\bw_0,I_d)$ over $\mathcal F_d$</li>
+      </ul>
+      <figure class="model">{{functions|erf(x) tanh(x) sgn(x)}}</figure>
+      <p>Predictor</p>
+      $$F_{\bw}(\bx)\overset{\text{def}}{=}\mathbf{E}_{\bv\sim Q_{\bw}}\, f_{\bv}(\bx)=\erf\left(\frac{\bw\cdot\bx}{\sqrt d\lVert\bx\rVert}\right)$$
+      <h3 id="linear-loss">Bound minimisation — under the linear loss $\ell(y,y'):=\tfrac12(1-yy')$</h3>
+      <div id="linear-bound">
+        $$Cm\rin(F_{\bw})+\KL(Q_{\bw}\Vert P_{\bw_0})
+        =C\frac12\sum_{i=1}^m\erf\left(-y_i\,\frac{\bw\cdot\bx_i}{\sqrt d\lVert\bx_i\rVert}\right)+\frac12\lVert\bw-\bw_0\rVert^2.$$
+      </div>
+    </div>
+  </div>
+</section>
+<section class="unit" id="two-layer" data-slide="43 44">
+  <h2>Two Layers (shallow network)</h2>
+  <div>
+    <figure class="model">{{two-layers|Two Layers (shallow network)}}</figure>
+    <p>over the family of all networks $\mathcal{F}_D=\{f_{\tilde{\theta}}\mid\tilde{\theta}\in\RR^D\}$, where</p>
+    $$f_\theta(\bx)=\sgn\left(\bw_2\cdot\sgn(\bW_1\bx)\right).$$
+    <p>Posterior $Q_\theta=\mathcal N(\theta,I_D)$,</p>
+    <div class="chain derivation">
+      $$F_\theta(\bx)=\underset{\tilde{\theta}\sim Q_\theta}{\mathbf{E}}\ f_{\tilde{\theta}(\bx)}$$
+      $$=\int_{\RR^{d_1\times d_0}} Q_1(\bV_1)\allowbreak\int_{\RR^{d_1}} Q_2(\bv_2)\allowbreak\sgn(\bv_2\cdot\sgn(\bV_1\bx))\,d\bv_2\,d\bV_1$$
+      $$=\int_{\RR^{d_1\times d_0}} Q_1(\bV_1)\allowbreak\erf\left(\frac{\bw_2\cdot\sgn(\bV_1\bx)}{\sqrt2\lVert\sgn(\bV_1\bx)\rVert}\right)\,d\bV_1$$
+      $$=\sum_{\bs\in\{-1,1\}^{d_1}}\erf\left(\frac{\bw_2\cdot\bs}{\sqrt{2d_1}}\right)\allowbreak\int_{\RR^{d_1\times d_0}}\mathbb{1}[\bs=\sgn(\bV_1\bx)]Q_1(\bV_1)\,d\bV_1$$
+      $$=\sum_{\bs\in\{-1,1\}^{d_1}}\underbrace{\erf\left(\frac{\bw_2\cdot\bs}{\sqrt{2d_1}}\right)}_{F_{\bw_2}(\bs)}\allowbreak
+      \underbrace{\prod_{i=1}^{d_1}\left[\frac12+\frac{s_i}{2}\erf\left(\frac{\bw_1^i\cdot\bx}{\sqrt2\lVert\bx\rVert}\right)\right]}_{\Pr(\bs\vert\bx,\bW_1)}.$$
+    </div>
+  </div>
+</section>
+<section class="unit" id="sampling" data-slide="45">
+  <h2>Stochastic Approximation</h2>
+  <div>
+    $$F_\theta(\bx)=\sum_{\bs\in\{-1,1\}^{d_1}}F_{\bw_2}(\bs)\Pr(\bs\vert\bx,\bW_1)$$
+    <h3>Monte Carlo sampling</h3>
+    <p>We generate $T$ random binary vectors $\{\bs^t\}_{t=1}^T$ according to $\Pr(\bs\vert\bx,\bW_1)$</p>
+    <h3>Prediction.</h3>
+    $$F_\theta(\bx)\approx\frac1T\sum_{t=1}^TF_{\bw_2}(\bs^t).$$
+    <h3>Derivatives.</h3>
+    $$\frac{\partial}{\partial\bw_1^k}F_\theta(\bx)\approx
+      \frac{\bx}{2^{\frac32}\lVert\bx\rVert}\erf'\left(\frac{\bw_1^k\cdot\bx}{\sqrt{2}\lVert\bx\rVert}\right)
+      \allowbreak\frac1T\sum_{t=1}^T\frac{s_k^t}{\Pr(s_k^t\vert\bx,\bw_1^k)}F_{\bw_2}(\bs^t).$$
+  </div>
+</section>
+<section class="unit" id="deep" data-slide="46">
+  <h2>More Layers (deep)</h2>
+  <div>
+    <figure>{{deep|More Layers (deep)}}</figure>
+    $$F_1^{(j)}(\bx)=\erf\left(\frac{\bw_1^j\cdot\bx}{\sqrt2\lVert\bx\rVert}\right),$$
+    $$F_{k+1}^{(j)}(\bx)=\sum_{\bs\in\{-1,1\}^{d_k}}\erf\left(\frac{\bw_{k+1}^j\cdot\bs}{\sqrt{2d_k}}\right)
+    \allowbreak\prod_{i=1}^{d_k}\left(\frac12+\frac12s_i\times F_k^{(i)}(\bx)\right)$$
+  </div>
+</section>
+<section class="unit" data-slide="47">
+  <h2>Generalisation bound</h2>
+  <div>
+    <p>Let $G_\theta$ denote the predictor with posterior mean as parameters.</p>
+    <p>With probability at least $1-\delta$, for any $\theta\in\RR^D$</p>
+    $$\rout(G_\theta)\leqslant
+      \inf_{C&gt;0}\Biggl\{\frac{1}{1-e^{-C}}\Biggl(1-\exp\biggl(-C\rin(G_\theta)-\frac{\KL(\theta,\theta_0)+\log\frac{2\sqrt m}{\delta}}{m}\biggr)\Biggr)\Biggr\}.$$
+  </div>
+</section>
+<section id="results" data-slide="48">
+  <h2>Numerical results</h2>
+  <!-- results -->
+</section>
+<section class="unit" data-slide="49">
+  <h2>What this talk could have been about...</h2>
+  <div>
+    <ul>
+      <li>Tighter PAC-Bayes bounds (Mhammedi et al., 2019)</li>
+      <li>PAC-Bayes for conditional value at risk (Mhammedi et al., 2020)</li>
+      <li>PAC-Bayes-driven deep neural networks (Biggs and Guedj, 2020)</li>
+      <li>PAC-Bayes and robust learning (Guedj and Pujol, 2019)</li>
+      <li>PAC-Bayesian online clustering (Li et al., 2018)</li>
+      <li>PAC-Bayesian bipartite ranking (Guedj and Robbiano, 2018)</li>
+      <li>Online $k$-means clustering (Cohen-Addad et al., 2019)</li>
+      <li>Sequential learning of principal curves (Guedj and Li, 2018)</li>
+      <li>Stability and generalisation (Celisse and Guedj, 2016)</li>
+      <li>Contrastive unsupervised learning (Nozawa et al., 2020)</li>
+      <li>Image denoising (Guedj and Rengot, 2020)</li>
+      <li>Matrix factorisation (Alquier and Guedj, 2017; Chrétien and Guedj, 2020)</li>
+      <li>Preventing model overfitting (Zhang et al., 2019)</li>
+      <li>Decentralised learning with aggregation (Klein et al., 2019)</li>
+      <li>Ensemble learning (nonlinear aggregation) in Python (Guedj and Srinivasa Desikan, 2018, 2020)</li>
+      <li>Identifying subcommunities in social networks (Vendeville et al., 2020b,a)</li>
+      <li>Prediction with multi-task Gaussian processes (Leroy et al., 2020)</li>
+    </ul>
+    <p><strong>This talk:</strong><br><a class="address" href="https://bguedj.github.io/talks/2020-10-29-seminar-warwick">https://bguedj.github.io/talks/2020-10-29-seminar-warwick</a></p>
+  </div>
+</section>

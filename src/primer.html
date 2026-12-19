@@ -1,0 +1,254 @@
+<section class="chapter" id="primer" data-slide="5">
+  <h2>Part I</h2>
+  <div>
+    <h3>A Primer on PAC-Bayesian Learning</h3>
+    <p>(short version of our ICML 2019 tutorial)</p>
+    <a class="address" href="https://bguedj.github.io/icml2019/index.html">https://bguedj.github.io/icml2019/index.html</a>
+    <p>Survey in the Journal of the French Mathematical Society: <cite>Guedj (2019)</cite></p>
+  </div>
+</section>
+<section class="unit" id="learning" data-slide="6">
+  <h2>Learning is to be able to generalise</h2>
+  <div>
+    <p class="lead">From examples, what can a system learn about the underlying phenomenon?</p>
+    <p>Memorising the already seen data is usually bad $\longrightarrow$ <strong>overfitting</strong></p>
+    <p><strong>Generalisation</strong> is the ability to ’perform’ well on unseen data.</p>
+  </div>
+</section>
+<section class="unit" id="formalisation" data-slide="8">
+  <h2>Mathematical formalisation</h2>
+  <div>
+    <p id="inputs">$\XX$ = set of inputs</p>
+    <p id="outputs">$\YY$ = set of outputs (e.g. labels)</p>
+    <p id="space">$\ZZ = \XX \times \YY$</p>
+    <p id="hypotheses">$\HH$ = hypothesis class<br> = set of predictors (e.g. classifiers)<br> functions $\XX \to \YY$</p>
+    <p id="sample"><strong>Training set</strong> (aka <strong>sample</strong>): a sequence of input-output examples.</p>
+    <p>Data-generating distribution $\Prb$ over $\ZZ$</p>
+    <p>Learner doesn’t know $\Prb$, only sees the training set</p>
+    <div data-slide="7" id="size">
+      <p><strong>Statistical Learning Theory:</strong> tail of the distribution</p>
+      <p>$\triangleright$ finding bounds which hold with high probability over random samples of size $m$</p>
+    </div>
+    $$S_m=((X_1,Y_1),\ldots,(X_m,Y_m))$$
+    <p>Examples are <i>i.i.d.</i>: $S_m\sim\Prb^m$</p>
+    <p id="algorithm"><strong>Learning algorithm</strong> $A:\ZZ^m\to\HH$</p>
+  </div>
+</section>
+<section class="unit" data-slide="9">
+  <h2>What to achieve from the sample?</h2>
+  <div>
+    <p>Use the available sample to:</p>
+    <ol><li>learn a predictor</li><li>certify the predictor’s performance</li></ol>
+    <h3>Learning a predictor:</h3>
+    <ul><li>algorithm driven by some learning principle</li><li>informed by prior knowledge resulting in inductive bias</li></ul>
+    <p data-slide="11">If predictor $h$ does well on the in-sample $(X,Y)$ pairs...<br>...will it still do well on out-of-sample pairs?</p>
+  </div>
+</section>
+<section class="unit" id="risks" data-slide="10">
+  <h2>Risk (aka error) measures</h2>
+  <div>
+    <p>A <strong>loss function</strong> $\ell(h(X),Y)$ is used to measure the discrepancy between a predicted output $h(X)$ and the true output $Y$.</p>
+    <h3>Empirical risk: <span>(in-sample)</span></h3>
+    $$\rin(h)=\frac{1}{m}\sum_{i=1}^{m}\ell(h(X_i),Y_i)$$
+    <h3>Theoretical risk: <span>(out-of-sample)</span></h3>
+    $$\rout(h)=\EE[\ell(h(X),Y)]$$
+    <h3>Examples:</h3>
+    <ul class="examples">
+      <li>$\ell(h(X),Y)=\mathbf{1}[h(X)\ne Y]$ <span>: 0-1 loss (classification)</span></li>
+      <li>$\ell(h(X),Y)=(Y-h(X))^2$ <span>: square loss (regression)</span></li>
+      <li>$\ell(h(X),Y)=(1-Yh(X))_+$ <span>: hinge loss</span></li>
+      <li>$\ell(h(X),1)=-\log(h(X))$ <span>: log loss (density estimation)</span></li>
+      <li>$\ldots$</li>
+    </ul>
+  </div>
+</section>
+<section class="unit" id="confidence" data-slide="7">
+  <h2>Statistical Learning Theory is about high confidence</h2>
+  <div>
+    <p>For a fixed algorithm, function class and sample size, generating random samples $\longrightarrow$ distribution of test errors</p>
+    <p>Focusing on the mean of the error distribution?<br>$\triangleright$ can be misleading: learner only has one sample</p>
+    <p>Compare to a statistical test – at 99% confidence level<br>$\triangleright$ chances of the conclusion not being true are less than 1%</p>
+    <p><strong>PAC:</strong> probably approximately correct (Valiant, 1984)</p>
+    <p>$\delta$ is the probability of being misled by the training set</p>
+    <p>Use a ‘confidence parameter’ $\delta$:</p>
+    $$\Prb^m[\text{large error}] \leqslant \delta$$
+    <p>Hence high confidence:</p>
+    $$\Prb^m[\text{approximately correct}]\geqslant 1-\delta$$
+  </div>
+</section>
+<section class="unit" id="gap" data-slide="11">
+  <h2>Generalisation</h2>
+  <div>
+    <h3>Generalisation gap:</h3>
+    $$\Delta(h)=\rout(h)-\rin(h)$$
+    <p data-slide="12"><strong>Generalisation bounds</strong> are a safety check: give a theoretical guarantee on the performance of a learning algorithm on any unseen data.</p>
+    <p><strong>Upper bounds:</strong> w.h.p.</p>
+    $$\Delta(h)\leqslant\epsilon(m,\delta)$$
+    $$\blacktriangleright\quad\rout(h)\leqslant\rin(h)+\epsilon(m,\delta)$$
+    <p><strong>Lower bounds:</strong> w.h.p.</p>
+    $$\Delta(h)\geqslant\tilde\epsilon(m,\delta)$$
+    <h3>Flavours:</h3>
+    <ul class="pairs"><li>distribution-free</li><li>distribution-dependent</li><li>algorithm-free</li><li>algorithm-dependent</li></ul>
+    <div data-slide="9">
+      <h3>Certifying performance:</h3>
+      <ul><li>what happens beyond the training set</li><li>generalisation bounds</li></ul>
+      <p>Actually these two goals interact with each other!</p>
+    </div>
+  </div>
+</section>
+<section class="unit" id="bounds" data-slide="12">
+  <h2>Why you should care about generalisation bounds</h2>
+  <div>
+    $$\rout(h)\leqslant \rin(h)+\epsilon(m,\delta)$$
+    <p>Generalisation bounds:</p>
+    <ul>
+      <li>may be computed with the training sample only, do not depend on any test sample</li>
+      <li>provide a computable control on the error on any unseen data with prespecified confidence</li>
+      <li>explain why specific learning algorithms actually work</li>
+      <li>and even lead to designing new algorithm which scale to more complex settings</li>
+    </ul>
+  </div>
+</section>
+<section class="unit" id="classical" data-slide="13">
+  <h2>Before PAC-Bayes</h2>
+  <div>
+    <p>Single hypothesis $h$ (building block):</p>
+    $$\text{with probability }\geqslant 1-\delta,\quad \rout(h)\leqslant\rin(h)+\sqrt{\frac{1}{2m}\log\left(\frac{1}{\delta}\right)}.$$
+    <p>Finite function class $\HH$ (worst-case approach):</p>
+    $$\text{w.p. }\geqslant 1-\delta,\quad \forall h\in\HH,\quad\rout(h)\leqslant\rin(h)+\sqrt{\frac{1}{2m}\log\left(\frac{|\HH|}{\delta}\right)}$$
+    <p>Structural risk minimisation: data-dependent hypotheses $h_i$ associated with prior weight $p_i$</p>
+    $$\text{w.p. }\geqslant 1-\delta,\quad\forall h_i\in\HH,\quad\rout(h_i)\leqslant\rin(h_i)+\sqrt{\frac{1}{2m}\log\left(\frac{1}{p_i\delta}\right)}$$
+    <p>Uncountably infinite function class: VC dimension, Rademacher complexity...</p>
+    <p>These approaches are suited to analyse the performance of individual functions, and take some account of correlations.</p>
+    <p>$\longrightarrow$ Extension: PAC-Bayes allows to consider <em>distributions</em> over hypotheses.</p>
+  </div>
+</section>
+<section class="unit" id="framework" data-slide="14">
+  <h2>The PAC-Bayes framework</h2>
+  <div>
+    <p id="prior">Before data, fix a distribution $P\in M_1(\HH)$ $\triangleright$ <strong>‘prior’</strong></p>
+    <p id="posterior">Based on data, learn a distribution $Q\in M_1(\HH)$ $\triangleright$ <strong>‘posterior’</strong></p>
+    <h3>Predictions:</h3>
+    <ul><li>draw $h\sim Q$ and predict with the chosen $h$,</li><li>each prediction with a fresh random draw.</li></ul>
+    <p>The risk measures $\rin(h)$ and $\rout(h)$ are extended by averaging:</p>
+    $$\rin(Q)\equiv\int_\HH\rin(h)\,dQ(h)$$
+    $$\rout(Q)\equiv\int_\HH\rout(h)\,dQ(h)$$
+    <p id="kl">$\KL(Q\Vert P)=\underset{h\sim Q}{\mathbf{E}}\ln\frac{Q(h)}{P(h)}$ is the Kullback-Leibler divergence.</p>
+  </div>
+</section>
+<section class="unit" data-slide="15">
+  <h2>PAC-Bayes aka Generalised Bayes</h2>
+  <div>
+    <p>”Prior”: exploration mechanism of $\HH$</p>
+    <p>”Posterior” is the twisted prior after confronting with data</p>
+    <figure>{{inference|Bayesian inference. Prior. Unique Statistical modelling (likelihood). Posterior. PAC-Bayes. Any distribution not depending on data. Model-free. Inspired by the Bayesian update principle - Only depends on loss. Any distribution (possibly) depending on data.}}</figure>
+  </div>
+</section>
+<section class="unit" data-slide="17">
+  <h2>A classical PAC-Bayesian bound</h2>
+  <div>
+    <p><strong>Pre-history:</strong> PAC analysis of Bayesian estimators<br><cite>Shawe-Taylor and Williamson (1997); Shawe-Taylor et al. (1998)</cite></p>
+    <p><strong>Birth:</strong> PAC-Bayesian bound<br><cite>McAllester (1998, 1999)</cite></p>
+    <div class="statement" id="mcallester">
+      <h3>McAllester Bound</h3>
+      <p>For any prior $P$, any $\delta\in(0,1]$, we have</p>
+      $$\Prb^m\Biggl(\forall Q\text{ on }\HH\colon\ \rout(Q)\leqslant \rin(Q)+\sqrt{\frac{\KL(Q\Vert P)+\ln\frac{2\sqrt{m}}{\delta}}{2m}}\Biggr)\geqslant {1-\delta},$$
+    </div>
+  </div>
+</section>
+<section class="unit" data-slide="16">
+  <h2>PAC-Bayes bounds vs. Bayesian learning</h2>
+  <div>
+    <h3>Prior</h3>
+    <ul><li>PAC-Bayes: bounds hold for any distribution</li><li>Bayes: prior choice impacts inference</li></ul>
+    <h3>Posterior</h3>
+    <ul><li>PAC-Bayes: bounds hold for any distribution</li><li>Bayes: posterior uniquely defined by prior and statistical model</li></ul>
+    <h3>Data distribution</h3>
+    <ul><li>PAC-Bayes: bounds hold for any distribution</li><li>Bayes: randomness lies in the noise model generating the output</li></ul>
+  </div>
+</section>
+<section class="unit" data-slide="4">
+  <h2>Take-home message</h2>
+  <p class="lead">PAC-Bayes is a generic framework to efficiently rethink generalisation for numerous machine learning algorithms. It leverages the flexibility of Bayesian learning and allows to derive new learning algorithms.</p>
+</section>
+<section class="unit" id="optimisation" data-slide="20">
+  <h2>PAC-Bayes-inspired learning algorithms</h2>
+  <div>
+    <p>With an arbitrarily high probability and for any posterior distribution $Q$,</p>
+    $$\text{Error on unseen data}\leqslant\text{Error on sample}+\text{complexity term}$$
+    $$\rout(Q)\leqslant\rin(Q)+F(Q,\cdot)$$
+    <p>This defines a principled strategy to obtain new learning algorithms:</p>
+    <div id="optimum">$$Q^\star\in\underset{Q\ll P}{\arg\inf}\left\{\rin(Q)+F(Q,\cdot)\right\}$$</div>
+    <div id="draw-optimum">$$h\sim Q^\star$$</div>
+    <p>(optimisation problem which can be solved or approximated by [stochastic] gradient descent-flavoured methods, Monte Carlo Markov Chain, (generalized) variational inference...)</p>
+    <p>SVMs, KL-regularized Adaboost, exponential weights are all minimisers of PAC-Bayes bounds.</p>
+  </div>
+</section>
+<section class="unit" id="variational" data-slide="21">
+  <h2>Variational definition of KL-divergence</h2>
+  <div>
+    <p><cite>(Csiszár, 1975; Donsker and Varadhan, 1975; Catoni, 2004).</cite></p>
+    <p>Let $(A,\mathcal{A})$ be a measurable space. $a\in A.$</p>
+    <p>(i) &nbsp; For any probability $P$ on $(A,\mathcal{A})$ and any measurable function $\phi\colon A\to\RR$ such that $\int(\exp\circ\phi)\dd P &lt; \infty$,</p>
+    $$\log\int(\exp\circ\phi)\dd P=\sup_{Q\ll P}\left\{\int\phi\dd Q-\KL(Q,P)\right\}.$$
+    <p>(ii) &nbsp; If $\phi$ is upper-bounded on the support of $P$, the supremum is reached for the Gibbs distribution $G$ given by</p>
+    $$\frac{\dd G}{\dd P}(a)=\frac{\exp\circ\phi(a)}{\int(\exp\circ\phi)\dd P},$$
+  </div>
+</section>
+<section class="unit" data-slide="22">
+  <h2>Proof:</h2>
+  <div>
+    <p>let $Q\ll P$ and $P\ll Q$.</p>
+    $$\log\int(\exp\circ\phi)\dd P=\sup_{Q\ll P}\left\{\int\phi\dd Q-\KL(Q,P)\right\},\quad\frac{\dd G}{\dd P}=\frac{\exp\circ\phi}{\int(\exp\circ\phi)\dd P}.$$
+    <div class="chain">
+      $$-\KL(Q,G)=-\int\log\left(\frac{\dd Q}{\dd P}\frac{\dd P}{\dd G}\right)\dd Q$$
+      $$=-\int\log\left(\frac{\dd Q}{\dd P}\right)\dd Q+\int\log\left(\frac{\dd G}{\dd P}\right)\dd Q$$
+      $$=-\KL(Q,P)+\int\phi\dd Q-\log\int(\exp\circ\phi)\dd P.$$
+    </div>
+    <p>$\KL(\cdot,\cdot)$ is non-negative, $Q\mapsto-\KL(Q,G)$ reaches its max. in $Q=G$:</p>
+    $$0=\sup_{Q\ll P}\left\{\int\phi\dd Q-\KL(Q,P)\right\}-\log\int(\exp\circ\phi)\dd P.$$
+    <p>Let $\lambda&gt;0$ and take $\phi=-\lambda\rin$,</p>
+    $$Q_\lambda\propto\exp(-\lambda\rin)\,P=\underset{Q\ll P}{\arg\inf}\left\{\rin(Q)+\frac{\KL(Q,P)}{\lambda}\right\}.$$
+  </div>
+</section>
+<section class="unit" data-slide="18 19">
+  <h2>A flexible framework</h2>
+  <div>
+    <p>Since 1997, PAC-Bayes has been successfully used in many machine learning settings (this list is by no means exhaustive).</p>
+    <dl>
+      <dt>Statistical learning theory</dt>
+      <dd>Shawe-Taylor and Williamson (1997); McAllester (1998, 1999, 2003a,b); Seeger (2002, 2003); Maurer (2004); Catoni (2004, 2007); Audibert and Bousquet (2007); Thiemann et al. (2017); Guedj (2019); Mhammedi et al. (2019, 2020); Guedj and Pujol (2019); Haddouche et al. (2020)</dd>
+      <dt>SVMs &amp; linear classifiers</dt>
+      <dd>Langford and Shawe-Taylor (2002); McAllester (2003a); Germain et al. (2009a)</dd>
+      <dt>Supervised learning algorithms reinterpreted as bound minimizers</dt>
+      <dd>Ambroladze et al. (2007); Shawe-Taylor and Hardoon (2009); Germain et al. (2009b)</dd>
+      <dt>High-dimensional regression</dt>
+      <dd>Alquier and Lounici (2011); Alquier and Biau (2013); Guedj and Alquier (2013); Li et al. (2013); Guedj and Robbiano (2018)</dd>
+      <dt>Classification</dt>
+      <dd>Langford and Shawe-Taylor (2002); Catoni (2004, 2007); Lacasse et al. (2007); Parrado-Hernández et al. (2012)</dd>
+      <dt>Transductive learning, domain adaptation</dt>
+      <dd>Derbeko et al. (2004); Bégin et al. (2014); Germain et al. (2016b); Nozawa et al. (2020)</dd>
+      <dt>Non-iid or heavy-tailed data</dt>
+      <dd>Lever et al. (2010); Seldin et al. (2011, 2012); Alquier and Guedj (2018); Holland (2019)</dd>
+      <dt>Density estimation</dt><dd>Seldin and Tishby (2010); Higgs and Shawe-Taylor (2010)</dd>
+      <dt>Reinforcement learning</dt><dd>Fard and Pineau (2010); Fard et al. (2011); Seldin et al. (2011, 2012); Ghavamzadeh et al. (2015)</dd>
+      <dt>Sequential learning</dt><dd>Gerchinovitz (2011); Li et al. (2018)</dd>
+      <dt>Algorithmic stability, differential privacy</dt><dd>London et al. (2014); London (2017); Dziugaite and Roy (2018a,b); Rivasplata et al. (2018)</dd>
+      <dt>Deep neural networks</dt><dd>Dziugaite and Roy (2017); Neyshabur et al. (2017); Zhou et al. (2019); Letarte et al. (2019); Biggs and Guedj (2020)</dd>
+    </dl>
+    <p>...</p>
+  </div>
+</section>
+<section class="unit" data-slide="23">
+  <h2>Recap</h2>
+  <div>
+    <h3>What we’ve seen so far</h3>
+    <ul>
+      <li>Statistical learning theory is about high confidence control of generalisation</li>
+      <li>PAC-Bayes is a generic, powerful tool to derive generalisation bounds...</li>
+      <li>... and invent new learning algorithms with a Bayesian flavour</li>
+      <li>PAC-Bayes mixes tools from statistics, probability theory, optimisation, and is now quickly re-emerging as a key theory and practical framework in machine learning</li>
+    </ul>
+    <p data-slide="3">NIPS 2017 workshop ”(Almost) 50 Shades of Bayesian Learning: PAC-Bayesian trends and insights”<br>See <a class="address" href="https://bguedj.github.io/nips2017/">https://bguedj.github.io/nips2017/</a></p>
+  </div>
+</section>

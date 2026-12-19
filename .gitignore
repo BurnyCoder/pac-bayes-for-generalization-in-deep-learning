@@ -1,0 +1,10 @@
+# Keep the two supplied files, local tooling and review renders out of the public tree.
+/*.pdf
+/*.txt
+.venv/
+.env*
+node_modules/
+__pycache__/
+tmp/
+playwright-report/
+test-results/

@@ -1,0 +1,16 @@
+{
+  "name": "pac-bayes-for-generalization-in-deep-learning",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "uv run --frozen src/source.py && node src/build.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "serve": "uv run --frozen python -m http.server 4187 --bind 127.0.0.1 --directory docs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/dm-sans": "5.3.1",
+    "@fontsource-variable/newsreader": "5.3.1",
+    "katex": "0.19.1",
+    "playwright": "1.66.1"
+  }
+}
